@@ -8,6 +8,10 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig: NextConfig = {
   images: {
+    // 图片统一走 Cloudflare CDN/R2 直链，绕过 Vercel 的 /_next/image 优化
+    // （Vercel 图片优化额度用完后会返回 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED，
+    //  而 R2 源站本身是 200 正常的）
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: '**' },
       { protocol: 'http', hostname: 'localhost' },
